@@ -1,0 +1,90 @@
+name: citeflow
+
+services:
+  mysql:
+    image: ${IMAGE_REGISTRY:-docker.1ms.run}/library/mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-citeflow}
+      MYSQL_USER: ${MYSQL_USER:-citeflow}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-citeflow_demo_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-citeflow_demo_root_password}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: ${IMAGE_REGISTRY:-docker.1ms.run}/library/redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        IMAGE_REGISTRY: ${IMAGE_REGISTRY:-docker.1ms.run}
+    restart: unless-stopped
+    environment:
+      APP_ENV: docker
+      DATABASE_URL: mysql+aiomysql://${MYSQL_USER:-citeflow}:${MYSQL_PASSWORD:-citeflow_demo_password}@mysql:3306/${MYSQL_DATABASE:-citeflow}?charset=utf8mb4
+      REDIS_URL: redis://redis:6379/0
+      LLM_PROVIDER: ${LLM_PROVIDER:-deterministic}
+      EMBEDDING_BACKEND: ${EMBEDDING_BACKEND:-fastembed}
+      HF_ENDPOINT: ${HF_ENDPOINT:-https://hf-mirror.com}
+      FASTEMBED_MODEL: ${FASTEMBED_MODEL:-BAAI/bge-small-zh-v1.5}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - fastembed_cache:/root/.cache
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        IMAGE_REGISTRY: ${IMAGE_REGISTRY:-docker.1ms.run}
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+  redis_data:
+  fastembed_cache:

@@ -1,0 +1,932 @@
+{
+  "generated_at": "2026-12-25T04:21:07+08:00",
+  "embedding_backend": "fastembed",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "top_k": 5,
+  "corpus": {
+    "documents": 5,
+    "chunks": 17
+  },
+  "cases": 25,
+  "retrieval": {
+    "evaluated_cases": 23,
+    "metric_level": "document",
+    "scores": {
+      "lexical": {
+        "recall_at_k": 0.913,
+        "mrr_at_k": 0.8297,
+        "correct_cases": 21,
+        "evaluated_cases": 23
+      },
+      "vector": {
+        "recall_at_k": 0.9565,
+        "mrr_at_k": 0.8696,
+        "correct_cases": 22,
+        "evaluated_cases": 23
+      },
+      "hybrid": {
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.8804,
+        "correct_cases": 23,
+        "evaluated_cases": 23
+      }
+    }
+  },
+  "workflow": {
+    "tool_and_action_routing_accuracy": 1.0,
+    "citation_coverage": 1.0,
+    "citation_eligible_cases": 23,
+    "citation_covered_cases": 23
+  },
+  "failures": {
+    "lexical": [
+      {
+        "id": "tool-01",
+        "expected": "returns",
+        "rank": null,
+        "returned": [
+          "privacy",
+          "warranty",
+          "invoice"
+        ]
+      },
+      {
+        "id": "tool-03",
+        "expected": "returns",
+        "rank": null,
+        "returned": [
+          "warranty",
+          "invoice",
+          "privacy"
+        ]
+      }
+    ],
+    "vector": [
+      {
+        "id": "privacy-02",
+        "expected": "privacy",
+        "rank": null,
+        "returned": [
+          "logistics",
+          "returns"
+        ]
+      }
+    ],
+    "hybrid": []
+  },
+  "case_details": {
+    "retrieval": {
+      "lexical": [
+        {
+          "id": "returns-01",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "logistics",
+            "warranty"
+          ]
+        },
+        {
+          "id": "returns-02",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "invoice",
+            "privacy",
+            "warranty"
+          ]
+        },
+        {
+          "id": "returns-03",
+          "expected": "returns",
+          "rank": 3,
+          "returned": [
+            "warranty",
+            "invoice",
+            "returns",
+            "logistics",
+            "privacy"
+          ]
+        },
+        {
+          "id": "returns-04",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "privacy",
+            "logistics",
+            "warranty"
+          ]
+        },
+        {
+          "id": "logistics-01",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "returns",
+            "invoice"
+          ]
+        },
+        {
+          "id": "logistics-02",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "warranty",
+            "returns",
+            "invoice"
+          ]
+        },
+        {
+          "id": "logistics-03",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "privacy"
+          ]
+        },
+        {
+          "id": "logistics-04",
+          "expected": "logistics",
+          "rank": 2,
+          "returned": [
+            "returns",
+            "logistics",
+            "warranty",
+            "invoice"
+          ]
+        },
+        {
+          "id": "invoice-01",
+          "expected": "invoice",
+          "rank": 1,
+          "returned": [
+            "invoice",
+            "warranty",
+            "logistics"
+          ]
+        },
+        {
+          "id": "invoice-02",
+          "expected": "invoice",
+          "rank": 1,
+          "returned": [
+            "invoice",
+            "returns",
+            "privacy"
+          ]
+        },
+        {
+          "id": "invoice-03",
+          "expected": "invoice",
+          "rank": 1,
+          "returned": [
+            "invoice",
+            "logistics"
+          ]
+        },
+        {
+          "id": "warranty-01",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "invoice",
+            "logistics",
+            "privacy"
+          ]
+        },
+        {
+          "id": "warranty-02",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "returns",
+            "privacy"
+          ]
+        },
+        {
+          "id": "warranty-03",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "privacy"
+          ]
+        },
+        {
+          "id": "warranty-04",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "privacy"
+          ]
+        },
+        {
+          "id": "privacy-01",
+          "expected": "privacy",
+          "rank": 1,
+          "returned": [
+            "privacy",
+            "warranty",
+            "logistics"
+          ]
+        },
+        {
+          "id": "privacy-02",
+          "expected": "privacy",
+          "rank": 1,
+          "returned": [
+            "privacy",
+            "returns",
+            "invoice",
+            "warranty"
+          ]
+        },
+        {
+          "id": "privacy-03",
+          "expected": "privacy",
+          "rank": 1,
+          "returned": [
+            "privacy",
+            "invoice",
+            "logistics",
+            "returns",
+            "warranty"
+          ]
+        },
+        {
+          "id": "tool-01",
+          "expected": "returns",
+          "rank": null,
+          "returned": [
+            "privacy",
+            "warranty",
+            "invoice"
+          ]
+        },
+        {
+          "id": "tool-02",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "invoice",
+            "privacy"
+          ]
+        },
+        {
+          "id": "tool-03",
+          "expected": "returns",
+          "rank": null,
+          "returned": [
+            "warranty",
+            "invoice",
+            "privacy"
+          ]
+        },
+        {
+          "id": "tool-04",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "privacy",
+            "warranty",
+            "invoice"
+          ]
+        },
+        {
+          "id": "tool-05",
+          "expected": "returns",
+          "rank": 4,
+          "returned": [
+            "privacy",
+            "logistics",
+            "invoice",
+            "returns"
+          ]
+        }
+      ],
+      "vector": [
+        {
+          "id": "returns-01",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "logistics"
+          ]
+        },
+        {
+          "id": "returns-02",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "invoice",
+            "logistics"
+          ]
+        },
+        {
+          "id": "returns-03",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "logistics"
+          ]
+        },
+        {
+          "id": "returns-04",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "logistics",
+            "invoice"
+          ]
+        },
+        {
+          "id": "logistics-01",
+          "expected": "logistics",
+          "rank": 2,
+          "returned": [
+            "returns",
+            "logistics",
+            "warranty"
+          ]
+        },
+        {
+          "id": "logistics-02",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "returns"
+          ]
+        },
+        {
+          "id": "logistics-03",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "returns"
+          ]
+        },
+        {
+          "id": "logistics-04",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "returns",
+            "warranty"
+          ]
+        },
+        {
+          "id": "invoice-01",
+          "expected": "invoice",
+          "rank": 1,
+          "returned": [
+            "invoice",
+            "returns"
+          ]
+        },
+        {
+          "id": "invoice-02",
+          "expected": "invoice",
+          "rank": 1,
+          "returned": [
+            "invoice",
+            "returns"
+          ]
+        },
+        {
+          "id": "invoice-03",
+          "expected": "invoice",
+          "rank": 1,
+          "returned": [
+            "invoice",
+            "returns",
+            "logistics"
+          ]
+        },
+        {
+          "id": "warranty-01",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "returns"
+          ]
+        },
+        {
+          "id": "warranty-02",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "logistics"
+          ]
+        },
+        {
+          "id": "warranty-03",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "returns",
+            "privacy"
+          ]
+        },
+        {
+          "id": "warranty-04",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "returns",
+            "logistics"
+          ]
+        },
+        {
+          "id": "privacy-01",
+          "expected": "privacy",
+          "rank": 1,
+          "returned": [
+            "privacy",
+            "logistics"
+          ]
+        },
+        {
+          "id": "privacy-02",
+          "expected": "privacy",
+          "rank": null,
+          "returned": [
+            "logistics",
+            "returns"
+          ]
+        },
+        {
+          "id": "privacy-03",
+          "expected": "privacy",
+          "rank": 1,
+          "returned": [
+            "privacy",
+            "logistics",
+            "warranty"
+          ]
+        },
+        {
+          "id": "tool-01",
+          "expected": "returns",
+          "rank": 2,
+          "returned": [
+            "invoice",
+            "returns",
+            "logistics"
+          ]
+        },
+        {
+          "id": "tool-02",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "invoice",
+            "logistics"
+          ]
+        },
+        {
+          "id": "tool-03",
+          "expected": "returns",
+          "rank": 2,
+          "returned": [
+            "logistics",
+            "returns",
+            "invoice"
+          ]
+        },
+        {
+          "id": "tool-04",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "returns"
+          ]
+        },
+        {
+          "id": "tool-05",
+          "expected": "returns",
+          "rank": 2,
+          "returned": [
+            "invoice",
+            "returns",
+            "logistics"
+          ]
+        }
+      ],
+      "hybrid": [
+        {
+          "id": "returns-01",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "logistics"
+          ]
+        },
+        {
+          "id": "returns-02",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "warranty",
+            "invoice",
+            "logistics"
+          ]
+        },
+        {
+          "id": "returns-03",
+          "expected": "returns",
+          "rank": 2,
+          "returned": [
+            "logistics",
+            "returns",
+            "warranty",
+            "invoice"
+          ]
+        },
+        {
+          "id": "returns-04",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "logistics",
+            "warranty",
+            "invoice"
+          ]
+        },
+        {
+          "id": "logistics-01",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "returns"
+          ]
+        },
+        {
+          "id": "logistics-02",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "warranty",
+            "returns"
+          ]
+        },
+        {
+          "id": "logistics-03",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "returns"
+          ]
+        },
+        {
+          "id": "logistics-04",
+          "expected": "logistics",
+          "rank": 2,
+          "returned": [
+            "returns",
+            "logistics",
+            "warranty"
+          ]
+        },
+        {
+          "id": "invoice-01",
+          "expected": "invoice",
+          "rank": 1,
+          "returned": [
+            "invoice",
+            "logistics",
+            "returns"
+          ]
+        },
+        {
+          "id": "invoice-02",
+          "expected": "invoice",
+          "rank": 1,
+          "returned": [
+            "invoice",
+            "returns"
+          ]
+        },
+        {
+          "id": "invoice-03",
+          "expected": "invoice",
+          "rank": 1,
+          "returned": [
+            "invoice",
+            "logistics",
+            "returns"
+          ]
+        },
+        {
+          "id": "warranty-01",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "logistics",
+            "returns"
+          ]
+        },
+        {
+          "id": "warranty-02",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "returns",
+            "logistics"
+          ]
+        },
+        {
+          "id": "warranty-03",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "privacy"
+          ]
+        },
+        {
+          "id": "warranty-04",
+          "expected": "warranty",
+          "rank": 1,
+          "returned": [
+            "warranty",
+            "returns",
+            "logistics"
+          ]
+        },
+        {
+          "id": "privacy-01",
+          "expected": "privacy",
+          "rank": 1,
+          "returned": [
+            "privacy",
+            "logistics"
+          ]
+        },
+        {
+          "id": "privacy-02",
+          "expected": "privacy",
+          "rank": 1,
+          "returned": [
+            "privacy",
+            "returns",
+            "logistics",
+            "invoice"
+          ]
+        },
+        {
+          "id": "privacy-03",
+          "expected": "privacy",
+          "rank": 1,
+          "returned": [
+            "privacy",
+            "logistics",
+            "warranty",
+            "invoice"
+          ]
+        },
+        {
+          "id": "tool-01",
+          "expected": "returns",
+          "rank": 2,
+          "returned": [
+            "invoice",
+            "returns",
+            "privacy"
+          ]
+        },
+        {
+          "id": "tool-02",
+          "expected": "returns",
+          "rank": 1,
+          "returned": [
+            "returns",
+            "invoice",
+            "logistics"
+          ]
+        },
+        {
+          "id": "tool-03",
+          "expected": "returns",
+          "rank": 4,
+          "returned": [
+            "invoice",
+            "logistics",
+            "warranty",
+            "returns",
+            "privacy"
+          ]
+        },
+        {
+          "id": "tool-04",
+          "expected": "logistics",
+          "rank": 1,
+          "returned": [
+            "logistics",
+            "warranty",
+            "returns"
+          ]
+        },
+        {
+          "id": "tool-05",
+          "expected": "returns",
+          "rank": 2,
+          "returned": [
+            "invoice",
+            "returns",
+            "logistics"
+          ]
+        }
+      ]
+    },
+    "workflow": [
+      {
+        "id": "returns-01",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "returns-02",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "returns-03",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "returns-04",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "logistics-01",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "logistics-02",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "logistics-03",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "logistics-04",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "invoice-01",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "invoice-02",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "invoice-03",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "warranty-01",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "warranty-02",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "warranty-03",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "warranty-04",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "privacy-01",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "privacy-02",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "privacy-03",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "tool-01",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "tool-02",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "tool-03",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "tool-04",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "tool-05",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 5
+      },
+      {
+        "id": "action-01",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 0
+      },
+      {
+        "id": "action-02",
+        "order_ok": true,
+        "action_ok": true,
+        "citations": 0
+      }
+    ]
+  },
+  "notes": [
+    "指标在固定合成测试集上计算，不能外推到真实业务流量。",
+    "事实类问题以预期来源文档为相关性标签，未评价答案措辞质量。",
+    "hash 后端只用于测试流程，不代表语义向量模型效果。"
+  ]
+}

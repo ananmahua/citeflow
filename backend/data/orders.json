@@ -1,0 +1,39 @@
+{
+  "A1001": {
+    "order_id": "A1001",
+    "product": "静音蓝牙耳机",
+    "status": "已签收",
+    "delivered_at": "2026-12-14",
+    "condition": "未拆封",
+    "customized": "否",
+    "issue": "无"
+  },
+  "A1002": {
+    "order_id": "A1002",
+    "product": "刻字纪念款耳机",
+    "status": "已签收",
+    "delivered_at": "2026-12-13",
+    "condition": "未拆封",
+    "customized": "是",
+    "issue": "无"
+  },
+  "A1003": {
+    "order_id": "A1003",
+    "product": "便携充电器",
+    "status": "已签收",
+    "delivered_at": "2026-12-01",
+    "condition": "已拆封",
+    "customized": "否",
+    "issue": "非人为充电故障"
+  },
+  "A1004": {
+    "order_id": "A1004",
+    "product": "机械键盘",
+    "status": "运输中",
+    "delivered_at": "未签收",
+    "condition": "运输中",
+    "customized": "否",
+    "issue": "无"
+  }
+}
+

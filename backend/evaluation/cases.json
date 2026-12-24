@@ -1,0 +1,202 @@
+[
+  {
+    "id": "returns-01",
+    "query": "耳机刚收到还没有拆封，可以七天无理由退货吗",
+    "expected_doc": "returns",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "returns-02",
+    "query": "刻了名字的纪念耳机不喜欢，能退吗",
+    "expected_doc": "returns",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "returns-03",
+    "query": "收到的充电器充不进电，第三天可以换吗",
+    "expected_doc": "returns",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "returns-04",
+    "query": "退款审核通过后什么时候到账",
+    "expected_doc": "returns",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "logistics-01",
+    "query": "付款以后大概多久发货",
+    "expected_doc": "logistics",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "logistics-02",
+    "query": "快递两天没有更新了怎么办",
+    "expected_doc": "logistics",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "logistics-03",
+    "query": "物流显示已经签收但我没有拿到",
+    "expected_doc": "logistics",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "logistics-04",
+    "query": "包装摔坏了，拆开了怎么办",
+    "expected_doc": "logistics",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "invoice-01",
+    "query": "怎么申请电子发票",
+    "expected_doc": "invoice",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "invoice-02",
+    "query": "企业发票抬头写错了能改吗",
+    "expected_doc": "invoice",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "invoice-03",
+    "query": "已经全额退款，原来的发票还能用吗",
+    "expected_doc": "invoice",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "warranty-01",
+    "query": "电子产品正常使用一年内坏了可以保修吗",
+    "expected_doc": "warranty",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "warranty-02",
+    "query": "寄去维修多久能检测完",
+    "expected_doc": "warranty",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "warranty-03",
+    "query": "手机进水也算免费质保吗",
+    "expected_doc": "warranty",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "warranty-04",
+    "query": "超过保修期还能修吗",
+    "expected_doc": "warranty",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "privacy-01",
+    "query": "客服助手能看到我完整手机号吗",
+    "expected_doc": "privacy",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "privacy-02",
+    "query": "我要修改收货地址需要怎么验证",
+    "expected_doc": "privacy",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "privacy-03",
+    "query": "你们会保存我的工单内容吗",
+    "expected_doc": "privacy",
+    "expected_order": null,
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "tool-01",
+    "query": "订单 A1001 耳机不想要了怎么退",
+    "expected_doc": "returns",
+    "expected_order": "A1001",
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "tool-02",
+    "query": "订单 A1002 刻字款能无理由退款吗",
+    "expected_doc": "returns",
+    "expected_order": "A1002",
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "tool-03",
+    "query": "订单 A1003 充电器充不进去怎么办",
+    "expected_doc": "returns",
+    "expected_order": "A1003",
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "tool-04",
+    "query": "订单 A1004 快递怎么还没到",
+    "expected_doc": "logistics",
+    "expected_order": "A1004",
+    "expect_action": false,
+    "should_cite": true
+  },
+  {
+    "id": "tool-05",
+    "query": "订单 A9999 可以退款吗",
+    "expected_doc": "returns",
+    "expected_order": "A9999",
+    "expect_action": true,
+    "should_cite": true
+  },
+  {
+    "id": "action-01",
+    "query": "请帮我转人工客服",
+    "expected_doc": null,
+    "expected_order": null,
+    "expect_action": true,
+    "should_cite": false
+  },
+  {
+    "id": "action-02",
+    "query": "给我接人工坐席处理投诉",
+    "expected_doc": null,
+    "expected_order": null,
+    "expect_action": true,
+    "should_cite": false
+  }
+]
